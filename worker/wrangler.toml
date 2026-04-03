@@ -1,0 +1,6 @@
+name = "audio-text-summary-api"
+main = "api/summary.ts"
+compatibility_date = "2024-01-23"
+
+[ai]
+binding = "AI"

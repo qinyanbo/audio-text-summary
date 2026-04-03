@@ -2,7 +2,7 @@
 
 > 隐私优先的浏览器端音频转录与 AI 摘要工具
 
-## v0.3 功能 (Week 3)
+## v0.3 功能
 
 - 🎙️ 录音转写（Web Speech API，浏览器原生，无需付费）
 - 📁 **文件上传** - 支持 mp3/wav/m4a/webm/ogg 音频上传
@@ -25,7 +25,6 @@
 | 本地存储 | IndexedDB + Dexie.js |
 | 语音转写 | Web Speech API（浏览器原生） |
 | AI 摘要 | Cloudflare Workers AI（Llama 3.1 8B） |
-| 部署 | Cloudflare Pages |
 
 ## 开发
 
@@ -35,13 +34,34 @@ npm run dev      # 开发模式（带 mock API）
 npm run build    # 生产构建
 ```
 
+## 部署
+
+### 前端部署 (Cloudflare Pages)
+
+1. 在 Cloudflare Dashboard 创建 Pages 项目
+2. 连接 GitHub 仓库 `qinyanbo/audio-text-summary`
+3. 构建命令: `npm run build`
+4. 输出目录: `dist`
+
+### AI 摘要 API 部署 (Cloudflare Worker)
+
+```bash
+cd worker
+npm install
+npx wrangler deploy
+```
+
+部署后，Worker URL 为: `https://audio-text-summary-api.<your-subdomain>.workers.dev/api/summary`
+
+需要在 Cloudflare Worker 设置中启用 **Workers AI** binding。
+
 ## 路线图
 
 | 版本 | 功能 | 状态 |
 |------|------|------|
 | v0.1 | 录音+转写+本地保存 | ✅ |
 | v0.2 | 文件上传+AI摘要 | ✅ |
-| v0.3 | 历史搜索+导出+深色模式 | ✅ (本周) |
+| v0.3 | 历史搜索+导出+深色模式 | ✅ |
 | v1.0 | 登录+分享 | - |
 
 ## 注意
