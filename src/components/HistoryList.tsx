@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react';
 import { db, type AudioRecord } from '../db';
+import { useSummary } from '../hooks/useSummary';
 
 export default function HistoryList() {
   const [records, setRecords] = useState<AudioRecord[]>([]);
+  const { generateSummary, reset: resetSummary } = useSummary();
+  const [generatingId, setGeneratingId] = useState<number | null>(null);
 
   const loadRecords = async () => {
     const all = await db.records.orderBy('createdAt').reverse().toArray();
@@ -11,7 +14,6 @@ export default function HistoryList() {
 
   useEffect(() => {
     loadRecords();
-    // Re-load when tab becomes visible
     const handleFocus = () => loadRecords();
     window.addEventListener('focus', handleFocus);
     return () => window.removeEventListener('focus', handleFocus);
@@ -27,6 +29,38 @@ export default function HistoryList() {
     if (!confirm('确定要清空所有历史记录吗？')) return;
     await db.records.clear();
     loadRecords();
+  };
+
+  const handleGenerateSummary = async (record: AudioRecord) => {
+    if (!record.transcript || record.transcript.trim().length === 0) {
+      alert('该记录没有转写文本，无法生成摘要');
+      return;
+    }
+
+    if (!record.id) return;
+
+    setGeneratingId(record.id);
+    resetSummary();
+
+    try {
+      const summary = await generateSummary(record.transcript);
+      await db.records.update(record.id, { summary });
+      loadRecords();
+    } catch (err) {
+      console.error('Failed to generate summary:', err);
+      alert('生成摘要失败，请稍后重试');
+    } finally {
+      setGeneratingId(null);
+    }
+  };
+
+  const handleCopySummary = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      alert('已复制到剪贴板');
+    } catch {
+      alert('复制失败');
+    }
   };
 
   const formatDate = (d: Date) => {
@@ -82,7 +116,9 @@ export default function HistoryList() {
                     ⏱ {formatDuration(record.duration)}
                   </span>
                 </div>
-                <p className="text-gray-600 text-sm mt-1 line-clamp-2">{record.transcript || '(无转写)'}</p>
+                <p className="text-gray-600 text-sm mt-1 line-clamp-2">
+                  {record.transcript || '(无转写)'}
+                </p>
               </div>
               <button
                 onClick={(e) => {
@@ -102,12 +138,44 @@ export default function HistoryList() {
               </div>
             )}
 
-            {record.summary && (
+            {record.summary ? (
               <div className="mt-3 pt-3 border-t">
-                <p className="text-xs text-gray-400 mb-1">AI 摘要</p>
+                <div className="flex items-center justify-between mb-1">
+                  <p className="text-xs text-purple-600 font-medium">🧠 AI 摘要</p>
+                  <button
+                    onClick={() => handleCopySummary(record.summary!)}
+                    className="text-xs text-purple-600 hover:text-purple-800"
+                  >
+                    📋 复制
+                  </button>
+                </div>
                 <p className="text-gray-700 text-sm whitespace-pre-wrap">{record.summary}</p>
               </div>
-            )}
+            ) : record.transcript && record.id ? (
+              <div className="mt-3 pt-3 border-t">
+                <button
+                  onClick={() => handleGenerateSummary(record)}
+                  disabled={generatingId === record.id}
+                  className={`text-sm px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1 ${
+                    generatingId === record.id
+                      ? 'bg-purple-100 text-purple-400 cursor-not-allowed'
+                      : 'bg-purple-500 text-white hover:bg-purple-600'
+                  }`}
+                >
+                  {generatingId === record.id ? (
+                    <>
+                      <span className="animate-spin">⏳</span>
+                      <span>生成中...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>🧠</span>
+                      <span>生成摘要</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            ) : null}
           </details>
         ))}
       </div>

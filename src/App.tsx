@@ -4,6 +4,9 @@ import HistoryList from './components/HistoryList';
 
 type Tab = 'record' | 'history';
 
+// Re-export for convenience
+export type { AudioRecord } from './db';
+
 function App() {
   const [tab, setTab] = useState<Tab>('record');
 
