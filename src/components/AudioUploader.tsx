@@ -106,10 +106,10 @@ export default function AudioUploader({ language, onTranscriptionComplete }: Aud
   };
 
   return (
-    <div className="flex flex-col items-center gap-4 p-6 bg-white rounded-xl shadow-sm border">
+    <div className="flex flex-col items-center gap-4 p-6 bg-white rounded-xl shadow-sm border dark:bg-gray-800 dark:border-gray-700">
       <div className="text-center">
-        <h3 className="text-lg font-semibold text-gray-700 mb-1">📁 上传音频文件</h3>
-        <p className="text-sm text-gray-500">支持 mp3、wav、m4a、webm、ogg 格式</p>
+        <h3 className="text-lg font-semibold text-gray-700 mb-1 dark:text-gray-200">📁 上传音频文件</h3>
+        <p className="text-sm text-gray-500 dark:text-gray-400">支持 mp3、wav、m4a、webm、ogg 格式</p>
       </div>
 
       {state === 'idle' && (
@@ -130,11 +130,11 @@ export default function AudioUploader({ language, onTranscriptionComplete }: Aud
 
       {(state === 'uploading' || state === 'transcribing') && (
         <div className="w-full max-w-xs">
-          <div className="flex justify-between text-sm text-gray-600 mb-1">
+          <div className="flex justify-between text-sm text-gray-600 mb-1 dark:text-gray-400">
             <span>{state === 'uploading' ? '上传中...' : '处理中...'}</span>
             <span>{progress}%</span>
           </div>
-          <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+          <div className="h-2 bg-gray-200 rounded-full overflow-hidden dark:bg-gray-700">
             <div 
               className="h-full bg-blue-500 transition-all duration-300"
               style={{ width: `${progress}%` }}
@@ -145,29 +145,29 @@ export default function AudioUploader({ language, onTranscriptionComplete }: Aud
 
       {state === 'done' && duration > 0 && (
         <div className="w-full text-center">
-          <div className="text-2xl font-mono font-bold text-gray-800 mb-2">
+          <div className="text-2xl font-mono font-bold text-gray-800 mb-2 dark:text-gray-100">
             ⏱ {formatDuration(duration)}
           </div>
-          <p className="text-sm text-gray-500">音频已保存到历史记录</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">音频已保存到历史记录</p>
         </div>
       )}
 
       {state === 'error' && (
         <div className="w-full">
-          <div className="flex items-center gap-2 text-red-600 bg-red-50 px-4 py-2 rounded-lg mb-3">
+          <div className="flex items-center gap-2 text-red-600 bg-red-50 px-4 py-2 rounded-lg mb-3 dark:text-red-400 dark:bg-red-900/30">
             <span>⚠️</span>
             <span className="text-sm">{error}</span>
           </div>
           <button
             onClick={handleReset}
-            className="text-sm text-gray-500 hover:text-gray-700"
+            className="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
           >
             重新上传
           </button>
         </div>
       )}
 
-      <p className="text-xs text-gray-400 text-center">
+      <p className="text-xs text-gray-400 text-center dark:text-gray-500">
         💡 提示：文件转写需要云端处理，录音转写效果更佳
       </p>
     </div>

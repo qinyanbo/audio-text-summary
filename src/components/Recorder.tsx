@@ -110,7 +110,7 @@ export default function Recorder() {
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
             tab === 'record' 
               ? 'bg-blue-500 text-white' 
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'
           }`}
         >
           🎙️ 录音转写
@@ -120,7 +120,7 @@ export default function Recorder() {
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
             tab === 'upload' 
               ? 'bg-blue-500 text-white' 
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'
           }`}
         >
           📁 上传音频
@@ -139,7 +139,7 @@ export default function Recorder() {
                 className={`px-3 py-1 rounded-full text-sm transition-colors ${
                   language === opt.value
                     ? 'bg-blue-500 text-white'
-                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600'
                 } disabled:opacity-50`}
               >
                 {opt.label}
@@ -148,7 +148,7 @@ export default function Recorder() {
           </div>
 
           {/* Timer */}
-          <div className="text-4xl font-mono font-bold text-gray-800 text-center">
+          <div className="text-4xl font-mono font-bold text-gray-800 text-center dark:text-gray-100">
             {formatDuration(duration)}
           </div>
 
@@ -162,15 +162,15 @@ export default function Recorder() {
             {isRecording ? '⏹' : '🎙'}
           </button>
 
-          <p className="text-gray-500 text-sm text-center">
+          <p className="text-gray-500 text-sm text-center dark:text-gray-400">
             {isRecording ? '点击停止录音' : '点击开始录音'}
           </p>
 
           {/* Live transcript preview */}
           {(transState === 'listening' || transcript) && (
-            <div className="w-full bg-gray-50 rounded-lg p-4 min-h-[80px]">
-              <p className="text-sm text-gray-400 mb-1">实时转写</p>
-              <p className="text-gray-800 whitespace-pre-wrap">{transcript || '等待语音输入...'}</p>
+            <div className="w-full bg-gray-50 rounded-lg p-4 min-h-[80px] dark:bg-gray-800">
+              <p className="text-sm text-gray-400 mb-1 dark:text-gray-500">实时转写</p>
+              <p className="text-gray-800 whitespace-pre-wrap dark:text-gray-200">{transcript || '等待语音输入...'}</p>
             </div>
           )}
 
@@ -188,7 +188,7 @@ export default function Recorder() {
               )}
 
               {summaryState === 'loading' && (
-                <div className="flex items-center justify-center gap-2 py-3 bg-purple-100 text-purple-600 rounded-lg">
+                <div className="flex items-center justify-center gap-2 py-3 bg-purple-100 text-purple-600 rounded-lg dark:bg-purple-900 dark:text-purple-300">
                   <span className="animate-spin">⏳</span>
                   <span>正在生成摘要...</span>
                 </div>
@@ -196,13 +196,13 @@ export default function Recorder() {
 
               {summaryState === 'error' && (
                 <div className="flex flex-col gap-2">
-                  <div className="flex items-center gap-2 text-red-600 bg-red-50 px-4 py-2 rounded-lg text-sm">
+                  <div className="flex items-center gap-2 text-red-600 bg-red-50 px-4 py-2 rounded-lg text-sm dark:text-red-400 dark:bg-red-900">
                     <span>⚠️</span>
                     <span>{summaryError || '生成摘要失败'}</span>
                   </div>
                   <button
                     onClick={handleGenerateSummary}
-                    className="text-sm text-purple-600 hover:underline"
+                    className="text-sm text-purple-600 hover:underline dark:text-purple-400"
                   >
                     重试
                   </button>
@@ -210,17 +210,17 @@ export default function Recorder() {
               )}
 
               {(summaryState === 'success' || showSummary) && summary && (
-                <div className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-lg p-4 border border-purple-100">
+                <div className="bg-gradient-to-br from-purple-50 to-blue-50 rounded-lg p-4 border border-purple-100 dark:from-purple-900/30 dark:to-blue-900/30 dark:border-purple-800">
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-sm font-medium text-purple-700">🧠 AI 摘要</p>
+                    <p className="text-sm font-medium text-purple-700 dark:text-purple-400">🧠 AI 摘要</p>
                     <button
                       onClick={handleCopySummary}
-                      className="text-xs text-purple-600 hover:text-purple-800 flex items-center gap-1"
+                      className="text-xs text-purple-600 hover:text-purple-800 flex items-center gap-1 dark:text-purple-400"
                     >
                       📋 复制
                     </button>
                   </div>
-                  <p className="text-gray-700 text-sm whitespace-pre-wrap">{summary}</p>
+                  <p className="text-gray-700 text-sm whitespace-pre-wrap dark:text-gray-300">{summary}</p>
                 </div>
               )}
             </div>
@@ -228,7 +228,7 @@ export default function Recorder() {
 
           {/* Saved indicator */}
           {saved && (
-            <div className="flex items-center justify-center gap-2 text-green-600 bg-green-50 px-4 py-2 rounded-full">
+            <div className="flex items-center justify-center gap-2 text-green-600 bg-green-50 px-4 py-2 rounded-full dark:text-green-400 dark:bg-green-900/30">
               ✅ 已保存到本地
             </div>
           )}
@@ -237,7 +237,7 @@ export default function Recorder() {
           {(recState === 'stopped' || transcript) && (
             <button
               onClick={handleReset}
-              className="text-sm text-gray-400 hover:text-gray-600 underline mx-auto"
+              className="text-sm text-gray-400 hover:text-gray-600 underline mx-auto dark:text-gray-500 dark:hover:text-gray-300"
             >
               清除重录
             </button>
@@ -253,7 +253,7 @@ export default function Recorder() {
       )}
 
       {/* Privacy note */}
-      <p className="text-xs text-gray-400 text-center">
+      <p className="text-xs text-gray-400 text-center dark:text-gray-500">
         🔒 音频仅在本地处理，仅转写文本上传用于 AI 摘要
       </p>
     </div>
